@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System: All colors in HSL. Define rich tokens for a premium, modern UI. */
+
+@layer base {
+  :root {
+    /* Base surfaces */
+    --background: 210 20% 98%;
+    --foreground: 234 18% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 234 18% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 234 18% 16%;
+
+    /* Brand */
+    --primary: 258 85% 55%;            /* Vibrant violet */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 258 85% 65%;
+
+    /* Supporting */
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 234 18% 16%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 233 12% 42%;
+
+    --accent: 200 100% 40%;            /* Cyan accent for data viz highlights */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & rings */
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 258 85% 55%;
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Sidebar (if used) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 234 18% 16%;
+    --sidebar-primary: 258 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 94%;
+    --sidebar-accent-foreground: 234 18% 16%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 258 85% 55%;
+
+    /* Gradients & shadows */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%), hsl(0 0% 100%));
+    --shadow-elev-1: 0 6px 20px hsl(var(--primary) / 0.10);
+    --shadow-elev-2: 0 10px 30px hsl(var(--primary) / 0.18);
+
+    /* Motion */
+    --transition-smooth: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 234 18% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 234 18% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 234 18% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 258 85% 66%;
+    --primary-foreground: 234 18% 10%;
+    --primary-glow: 258 85% 72%;
+
+    --secondary: 234 16% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 234 16% 16%;
+    --muted-foreground: 217 15% 65%;
+
+    --accent: 200 100% 52%;
+    --accent-foreground: 234 18% 10%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 233 14% 18%;
+    --input: 233 14% 18%;
+    --ring: 258 85% 66%;
+
+    --sidebar-background: 234 18% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 258 85% 66%;
+    --sidebar-primary-foreground: 234 18% 10%;
+    --sidebar-accent: 234 16% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 233 14% 18%;
+    --sidebar-ring: 258 85% 66%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(234 18% 10%), hsl(234 18% 8%));
+    --shadow-elev-1: 0 6px 20px hsl(var(--primary) / 0.35);
+    --shadow-elev-2: 0 10px 30px hsl(var(--primary) / 0.45);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased; 
+    background-image: var(--gradient-subtle);
+  }
+}
+
+/* Signature interaction: subtle reactive gradient ring on hoverable cards/buttons */
+@layer utilities {
+  .interactive:hover {
+    box-shadow: var(--shadow-elev-2);
+    transition: var(--transition-smooth);
+  }
+  .interactive {
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-elev-1);
+  }
+}
